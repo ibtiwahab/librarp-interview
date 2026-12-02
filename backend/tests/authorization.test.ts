@@ -25,6 +25,7 @@ const executive = user("EXECUTIVE_DIRECTOR");
 const headAdmin = user("HEAD_ADMIN");
 const chiefState = user("CHIEF_CURATOR_STATE");
 const chiefCrime = user("CHIEF_CURATOR_CRIME");
+const chiefSupport = user("CHIEF_CURATOR_SUPPORT");
 const stateCurator = user("STATE_CURATOR");
 const crimeCurator = user("CRIME_CURATOR");
 const supportCurator = user("SUPPORT_CURATOR");
@@ -41,6 +42,7 @@ describe("interview permission matrix", () => {
     ["Head Admin", headAdmin, true, true, true],
     ["Chief Curator of State", chiefState, true, false, false],
     ["Chief Curator of Crime", chiefCrime, false, true, false],
+    ["Chief Curator of Support", chiefSupport, false, false, true],
     ["State Curator", stateCurator, true, false, false],
     ["Crime Curator", crimeCurator, false, true, false],
     ["Support Curator", supportCurator, false, false, true],
@@ -126,8 +128,21 @@ describe("privilege escalation attempts", () => {
     expect(canAssignRole(chiefCrime, serverAdmin, "CRIME_CURATOR").allowed).toBe(true);
     expect(canAssignRole(chiefCrime, serverAdmin, "STATE_CURATOR").allowed).toBe(false);
   });
+  it("Chief Support Curator creating/assigning Support Curator → allowed, other curators → denied", () => {
+    expect(canAssignRole(chiefSupport, serverAdmin, "SUPPORT_CURATOR").allowed).toBe(true);
+    expect(canCreateAccountWithRoles(chiefSupport, ["SUPPORT_CURATOR"]).allowed).toBe(true);
+    for (const r of ["STATE_CURATOR", "CRIME_CURATOR", "CHIEF_CURATOR_SUPPORT", "HEAD_ADMIN"] as Role[]) {
+      expect(canAssignRole(chiefSupport, serverAdmin, r).allowed).toBe(false);
+      expect(canCreateAccountWithRoles(chiefSupport, [r]).allowed).toBe(false);
+    }
+  });
+  it("Chief Support Curator can manage Support Curators only", () => {
+    expect(canManageUser(chiefSupport, supportCurator, "delete").allowed).toBe(true);
+    expect(canManageUser(chiefSupport, stateCurator, "delete").allowed).toBe(false);
+    expect(canManageUser(chiefSupport, chiefState, "disable").allowed).toBe(false);
+  });
   it("Chief Curators cannot assign Support Curator or Chief roles", () => {
-    for (const r of ["SUPPORT_CURATOR", "CHIEF_CURATOR_STATE", "CHIEF_CURATOR_CRIME", "HEAD_ADMIN"] as Role[]) {
+    for (const r of ["SUPPORT_CURATOR", "CHIEF_CURATOR_STATE", "CHIEF_CURATOR_CRIME", "CHIEF_CURATOR_SUPPORT", "HEAD_ADMIN"] as Role[]) {
       expect(canAssignRole(chiefState, serverAdmin, r).allowed).toBe(false);
     }
   });

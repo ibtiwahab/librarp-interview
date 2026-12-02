@@ -270,7 +270,10 @@ export function capabilities(principal: Principal): Capabilities {
     canAssignStateCurator: assignable.includes("STATE_CURATOR"),
     canAssignCrimeCurator: assignable.includes("CRIME_CURATOR"),
     canAssignSupportCurator: assignable.includes("SUPPORT_CURATOR"),
-    canAssignChiefCurator: assignable.includes("CHIEF_CURATOR_STATE") || assignable.includes("CHIEF_CURATOR_CRIME"),
+    canAssignChiefCurator: 
+      assignable.includes("CHIEF_CURATOR_STATE") ||
+      assignable.includes("CHIEF_CURATOR_CRIME") ||
+      assignable.includes("CHIEF_CURATOR_SUPPORT"),
     canAssignHeadAdmin: assignable.includes("HEAD_ADMIN"),
     canManageQuestions: manageableQuestionTypes(principal).length > 0,
     canViewAuditLogs: auditScope(principal) !== "NONE",

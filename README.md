@@ -254,12 +254,13 @@ compare role names.
 | Head Admin | 80 | ✔ | ✔ | ✔ | every role below Head Admin |
 | Chief Curator of State | 60 | ✔ | – | – | State Curator |
 | Chief Curator of Crime | 60 | – | ✔ | – | Crime Curator |
+| Chief Curator of Support | 60 | – | – | ✔ | Support Curator |
 | State Curator | 40 | ✔ | – | – | – |
 | Crime Curator | 40 | – | ✔ | – | – |
 | Support Curator | 40 | – | – | ✔ | – |
 
 Admin interviews come in two kinds — **Admin Assistant** and **Server Admin** — both conducted by anyone with Admin
-interview access (Support Curator, Head Admin, Executive Director).
+interview access (Support Curator, Chief Curator of Support, Head Admin, Executive Director).
 
 Rules enforced server-side:
 
